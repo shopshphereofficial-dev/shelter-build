@@ -38,6 +38,7 @@ jobs:
           git -C mnn-src checkout FETCH_HEAD
       - name: Build MNN diffusion runtime for arm64
         run: |
+          mkdir -p mnn-src/project/android/build_64
           cd mnn-src/project/android/build_64
           ../build_64.sh -DCMAKE_INSTALL_PREFIX=. -DMNN_BUILD_LLM=ON -DMNN_BUILD_DIFFUSION=ON -DMNN_OPENCL=ON -DMNN_LOW_MEMORY=ON -DMNN_SUPPORT_TRANSFORMER_FUSE=ON -DMNN_SEP_BUILD=OFF -DMNN_BUILD_OPENCV=ON -DMNN_IMGCODECS=ON
           make install
