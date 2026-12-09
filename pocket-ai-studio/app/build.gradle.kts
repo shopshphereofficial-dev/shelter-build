@@ -6,12 +6,20 @@ plugins {
 android {
     namespace = "com.utilitynest.pocketai"
     compileSdk = 36
+    ndkVersion = "27.2.12479018"
     defaultConfig {
         applicationId = "com.utilitynest.pocketai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
+        ndk { abiFilters += listOf("arm64-v8a") }
+        externalNativeBuild {
+            cmake {
+                cppFlags += listOf("-std=c++17")
+                arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
+            }
+        }
     }
     buildFeatures { compose = true }
     compileOptions {
@@ -19,6 +27,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    externalNativeBuild {
+        cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" }
+    }
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+        resources { excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE") }
+    }
+    androidResources { noCompress += listOf("mnn", "weight", "mtok") }
 }
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.10.00"))
