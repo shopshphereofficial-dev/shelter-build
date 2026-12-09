@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p mnn-src/project/android/build_64
           cd mnn-src/project/android/build_64
-          ../build_64.sh -DCMAKE_INSTALL_PREFIX=. -DMNN_BUILD_LLM=ON -DMNN_BUILD_DIFFUSION=ON -DMNN_OPENCL=ON -DMNN_LOW_MEMORY=ON -DMNN_SUPPORT_TRANSFORMER_FUSE=ON -DMNN_SEP_BUILD=OFF -DMNN_BUILD_OPENCV=ON -DMNN_IMGCODECS=ON
+          ../build_64.sh -DCMAKE_INSTALL_PREFIX=. -DMNN_BUILD_LLM=ON -DMNN_BUILD_DIFFUSION=ON -DMNN_OPENCL=ON -DMNN_LOW_MEMORY=ON -DMNN_SUPPORT_TRANSFORMER_FUSE=ON -DMNN_SEP_BUILD=OFF -DMNN_BUILD_OPENCV=ON -DMNN_IMGCODECS=ON -DMNN_BUILD_TEST=OFF -DMNN_BUILD_BENCHMARK=OFF -DMNN_BUILD_DEMO=OFF
           make install
       - name: Build Pocket AI Studio APK
         working-directory: pocket-ai-studio
