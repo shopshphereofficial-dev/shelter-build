@@ -3,26 +3,19 @@
 #include <chrono>
 #include <stdexcept>
 #include "diffusion_session.h"
-#include "nlohmann/json.hpp"
 #include "mls_log.h"
 
 using namespace mls;
-using nlohmann::json;
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_utilitynest_pocketai_DiffusionEngine_initNative(JNIEnv* env, jobject, jstring configPath, jstring extraConfig) {
     const char* path = env->GetStringUTFChars(configPath, nullptr);
-    const char* config = env->GetStringUTFChars(extraConfig, nullptr);
     try {
-        json parsed = json::parse(config);
-        int memoryMode = std::stoi(parsed.value("diffusion_memory_mode", std::string("0")));
-        auto* session = new DiffusionSession(path, memoryMode);
-        env->ReleaseStringUTFChars(extraConfig, config);
+        auto* session = new DiffusionSession(path, 0);
         env->ReleaseStringUTFChars(configPath, path);
         return reinterpret_cast<jlong>(session);
     } catch (const std::exception& e) {
         MNN_ERROR("Diffusion init failed: %s", e.what());
-        env->ReleaseStringUTFChars(extraConfig, config);
         env->ReleaseStringUTFChars(configPath, path);
         return 0;
     }
