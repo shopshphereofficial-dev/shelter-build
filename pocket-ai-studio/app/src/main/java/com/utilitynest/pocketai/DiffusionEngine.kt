@@ -24,7 +24,7 @@ object DiffusionEngine {
         outputPath: String,
         steps: Int,
         seed: Int,
-        onProgress: (String) -> Unit
+        progressCallback: (String) -> Unit
     ) {
         val ptr = initNative(modelDirectory, """{"diffusion_memory_mode":"0"}""")
         check(ptr != 0L) { "MNN diffusion could not initialise the model." }
@@ -32,7 +32,7 @@ object DiffusionEngine {
             val result = submitDiffusionNative(ptr, prompt, outputPath, steps, seed,
                 object : DiffusionProgressListener {
                     override fun onProgress(progress: String?): Boolean {
-                        if (!progress.isNullOrBlank()) onProgress.invoke(progress)
+                        if (!progress.isNullOrBlank()) progressCallback.invoke(progress)
                         return false
                     }
                 })
