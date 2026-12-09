@@ -235,7 +235,6 @@ private fun ChatScreen(activity: MainActivity) {
 @Composable
 private fun ImageScreen(activity: MainActivity) {
     var prompt by remember { mutableStateOf("") }
-    var negative by remember { mutableStateOf("blurry, low quality, distorted, watermark") }
     var downloading by remember { mutableStateOf(false) }
     var generating by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf(if (diffusionReady(activity)) "Image model ready • offline" else "Image model not downloaded") }
@@ -265,12 +264,6 @@ private fun ImageScreen(activity: MainActivity) {
                     cursorBrush = androidx.compose.ui.graphics.SolidColor(Cyan),
                     decorationBox = { inner -> Box { if (prompt.isEmpty()) Text("A cinematic photo of a snow leopard in the Kashmir mountains, golden-hour light…", color = Muted, fontSize = 13.sp); inner() } })
                 Spacer(Modifier.height(12.dp))
-                Text("NEGATIVE PROMPT", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(7.dp))
-                BasicTextField(negative, { negative = it }, Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                    .background(Panel2).padding(11.dp), textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.sp),
-                    cursorBrush = androidx.compose.ui.graphics.SolidColor(Cyan))
-                Spacer(Modifier.height(14.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("512 × 512", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
@@ -354,7 +347,7 @@ private fun ImageScreen(activity: MainActivity) {
                         activity.lifecycleScope.launch {
                             val result = withContext(Dispatchers.IO) {
                                 runCatching {
-                                    DiffusionEngine.generate(modelDir.absolutePath, prompt.trim(), negative.trim(), output.absolutePath, 10, -1) { p ->
+                                    DiffusionEngine.generate(modelDir.absolutePath, prompt.trim(), output.absolutePath, 10, -1) { p ->
                                         activity.runOnUiThread { progress = p.toIntOrNull()?.coerceIn(0, 100) ?: progress }
                                     }
                                 }
