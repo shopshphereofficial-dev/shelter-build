@@ -33,7 +33,8 @@ jobs:
           gradle-version: '8.13'
       - name: Fetch MNN native runtime source
         run: |
-          git clone --depth 1 https://github.com/alibaba/MNN.git mnn-src
+          git clone https://github.com/alibaba/MNN.git mnn-src
+          git -C mnn-src checkout 4f886990a24922d0ecd35c7a915119bb3cfcde0c
       - name: Build MNN diffusion runtime for arm64
         run: |
           cd mnn-src/project/android/build_64
