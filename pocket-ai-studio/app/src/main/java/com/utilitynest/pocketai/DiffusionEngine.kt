@@ -21,7 +21,6 @@ object DiffusionEngine {
     fun generate(
         modelDirectory: String,
         prompt: String,
-        negativePrompt: String,
         outputPath: String,
         steps: Int,
         seed: Int,
@@ -30,8 +29,7 @@ object DiffusionEngine {
         val ptr = initNative(modelDirectory, """{"diffusion_memory_mode":"0"}""")
         check(ptr != 0L) { "MNN diffusion could not initialise the model." }
         try {
-            val fullPrompt = if (negativePrompt.isBlank()) prompt else "$prompt ### $negativePrompt"
-            val result = submitDiffusionNative(ptr, fullPrompt, outputPath, steps, seed,
+            val result = submitDiffusionNative(ptr, prompt, outputPath, steps, seed,
                 object : DiffusionProgressListener {
                     override fun onProgress(progress: String?): Boolean {
                         if (!progress.isNullOrBlank()) onProgress.invoke(progress)
