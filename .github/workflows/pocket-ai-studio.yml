@@ -6,6 +6,9 @@ on:
     paths:
       - 'pocket-ai-studio/**'
       - '.github/workflows/pocket-ai-studio.yml'
+concurrency:
+  group: pocket-ai-studio-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
