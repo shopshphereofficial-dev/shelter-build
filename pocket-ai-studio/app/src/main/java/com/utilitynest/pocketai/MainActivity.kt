@@ -343,7 +343,9 @@ private fun ImageScreen(activity: MainActivity) {
                         generating = true
                         progress = 0
                         status = "Starting local image generation…"
-                        val output = File(activity.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "pocket_ai_${System.currentTimeMillis()}.jpg")
+                        val picturesDir = activity.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: activity.filesDir
+                        picturesDir.mkdirs()
+                        val output = File(picturesDir, "pocket_ai_${System.currentTimeMillis()}.jpg")
                         activity.lifecycleScope.launch {
                             val result = withContext(Dispatchers.IO) {
                                 runCatching {
