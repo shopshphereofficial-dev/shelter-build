@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include <functional>
+#include <memory>
 #include "diffusion/diffusion.hpp"
 
 using namespace MNN::DIFFUSION;
