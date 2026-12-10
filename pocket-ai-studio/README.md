@@ -2,13 +2,14 @@
 
 Independent Android app for local, offline-first AI. Package: `com.utilitynest.pocketai`.
 
-## Version 0.3.0
+## Version 0.3.1
 - Kotlin + Jetpack Compose dark/neon interface.
 - On-device GGUF chat using the llama.cpp Android AAR.
 - Qwen2.5-0.5B-Instruct Q4_0 downloader with SHA-256 verification.
 - Text-to-image generation using MNN Diffusion and Stable Diffusion 1.5.
 - OpenCL backend selected for Adreno-class Android GPUs.
 - Image model downloads to app-private storage; after download, generation is designed to run offline.
+- Native JNI errors are converted to visible app errors; required model files and output image are checked before reporting success.
 - Generated images can be saved to the Pictures gallery.
 - No account, analytics, cloud inference or conversation upload.
 
